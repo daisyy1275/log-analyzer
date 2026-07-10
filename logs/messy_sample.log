@@ -1,0 +1,10 @@
+2026-02-01T09:00:00Z server2 sshd INFO action=LOGIN_SUCCESS user=carla ip=10.0.0.20
+2026-02-01T09:01:00Z server2 sshd WARN user=dave action=LOGIN_FAILED ip=10.0.0.21
+2026-02-01T09:02:00Z server2 sshd WARN user=dave  action=LOGIN_FAILED  ip=10.0.0.21
+2026-02-01T09:03:00Z server2 sshd ERROR action=INVALID_LOGIN ip=203.0.113.9
+2026-02-01T09:04:00Z server2 sshd WARN user=frank ip=10.0.0.22
+2026-02-01T09:05:00Z server2 sshd INFO user=carla ip=10.0.0.20 action=login_success
+2026-02-01T09:06:00Z server2 sshd WARN user=dave ip=10.0.0.21 action=AUTH_FAILURE
+
+2026-02-01T09:07:00Z server2 sshd WARN user=grace ip=10.0.0.23 action=UNKNOWN_EVENT
+2026-02-01T09:08:00Z server2 sshd ERROR user=dave ip=10.0.0.21
