@@ -1,3 +1,6 @@
+MIN_FAILURES = 3
+RATIO_LIMIT = 0.8
+HIGH_FAILURES = 5
 
 def print_report(entry_count, success, fail,
                  user_failure, success_by_user,
@@ -57,16 +60,16 @@ flagged = []
 success_by_ip = {}
 failure = ["AUTH_FAILURE", "LOGIN_FAILED", "INVALID_LOGIN"]
 
-# set these variables to None, so code will continue to work if an attribute in the log is missing
-user = None
-ip = None
-action = None
+
 
 #going through log line by line
 #extracting the data and cleaning it up
 for line in lines:
     if line.strip() == "":
         continue
+    user = None
+    ip = None
+    action = None
     newline = line.split(" ")
     for item in newline:
         if item.startswith("user="):
@@ -107,7 +110,7 @@ for uname, count in user_failure.items():
     success_count  = success_by_user.get(uname, 0)
     #calcualting the ratio of failures/successes
     ratio = count / (count + success_count)
-    if count >= 3 and ratio >= 0.8:
+    if count >= HIGH_FAILURES or (count >= MIN_FAILURES and ratio >= RATIO_LIMIT):
         flagged.append(uname)
 
 #same as flag user but just with ip
@@ -116,7 +119,7 @@ flagged_ips = []
 for ip_addr, count in ip_failure.items():
     success_count = success_by_ip.get(ip_addr, 0)
     ratio = count / (count + success_count)
-    if count >= 3 and ratio >= 0.8:
+    if count >= HIGH_FAILURES or (count >= MIN_FAILURES and ratio >= RATIO_LIMIT):
         flagged_ips.append(ip_addr)
 
 
