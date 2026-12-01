@@ -1,6 +1,7 @@
 MIN_FAILURES = 3
 RATIO_LIMIT = 0.8
 HIGH_FAILURES = 5
+HIGH_RATIO = 0.5
 
 def print_report(entry_count, success, fail,
                  user_failure, success_by_user,
@@ -110,7 +111,7 @@ for uname, count in user_failure.items():
     success_count  = success_by_user.get(uname, 0)
     #calcualting the ratio of failures/successes
     ratio = count / (count + success_count)
-    if count >= HIGH_FAILURES or (count >= MIN_FAILURES and ratio >= RATIO_LIMIT):
+    if (count >= HIGH_FAILURES and ratio >= HIGH_RATIO) or (count >= MIN_FAILURES and ratio >= RATIO_LIMIT):    
         flagged.append(uname)
 
 #same as flag user but just with ip
@@ -119,7 +120,7 @@ flagged_ips = []
 for ip_addr, count in ip_failure.items():
     success_count = success_by_ip.get(ip_addr, 0)
     ratio = count / (count + success_count)
-    if count >= HIGH_FAILURES or (count >= MIN_FAILURES and ratio >= RATIO_LIMIT):
+    if (count >= HIGH_FAILURES and ratio >= HIGH_RATIO) or (count >= MIN_FAILURES and ratio >= RATIO_LIMIT):
         flagged_ips.append(ip_addr)
 
 
